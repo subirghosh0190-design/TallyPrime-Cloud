@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TallyPrime Cloud – GST Accounting, Billing &amp; Inventory</title>
+    <meta
+      name="description"
+      content="Cross-platform TallyPrime accounting, GST invoicing, ledgers, stock summary, and live financial reporting workspace across Windows, MacBook, Android, and iOS."
+    />
+    <meta
+      name="keywords"
+      content="TallyPrime Cloud, Tally Prime web app, GST billing software, accounting software, Balance Sheet, Profit and Loss, Stock Summary, Day Book, free tally online"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="TallyPrime Cloud" />
+
+    <!-- OpenGraph -->
+    <meta property="og:site_name" content="TallyPrime Cloud" />
+    <meta property="og:title" content="TallyPrime Cloud – GST Accounting, Billing &amp; Inventory" />
+    <meta
+      property="og:description"
+      content="Cross-platform TallyPrime accounting, GST invoicing, ledgers, stock summary, and live financial reporting workspace across Windows, MacBook, Android, and iOS."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TallyPrime Cloud – GST Accounting, Billing &amp; Inventory" />
+    <meta
+      name="twitter:description"
+      content="Cross-platform TallyPrime accounting, GST invoicing, ledgers, stock summary, and live financial reporting workspace across Windows, MacBook, Android, and iOS."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+
+    <!-- PWA & Mobile Viewport -->
+    <meta name="theme-color" content="#0F2942" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TallyPrime Cloud" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Dynamic Canonical & og:url -->
+    <script>
+      (function () {
+        var url = window.location.origin + window.location.pathname;
+        var canon = document.createElement('link');
+        canon.rel = 'canonical';
+        canon.href = url;
+        document.head.appendChild(canon);
+
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.content = url;
+        document.head.appendChild(ogUrl);
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data (Google Rich Results) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TallyPrime Cloud",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows, macOS, Android, iOS",
+        "description": "Cross-platform TallyPrime accounting, GST invoicing, ledgers, stock summary, and live financial reporting workspace across Windows, MacBook, Android, and iOS.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "GST Sales and Purchase Tax Invoicing",
+          "Double-Entry Vouchers (Contra, Payment, Receipt, Journal, Credit Note, Debit Note)",
+          "Chart of Accounts, Ledgers & Ledger Vouchers",
+          "Stock Summary & Inventory Valuation",
+          "Balance Sheet, Profit & Loss A/c, Trial Balance & GSTR Reports",
+          "Free Device File Storage with Portable Backup & Restore"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>TallyPrime Cloud – GST Accounting, Billing &amp; Inventory</h1>
+        <p>
+          Double-entry accounting, GST invoicing, ledgers, stock summary, and live financial reports
+          across Windows, MacBook, Android, and iOS.
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

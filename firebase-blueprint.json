@@ -1,0 +1,378 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user preferences and active company pointer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "activeCompanyId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "activeCompanyId", "theme", "createdAt", "updatedAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "An accounting company entity with fiscal year, currency, and GST details.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "financialYearStart": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "currencySymbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5
+        },
+        "gstin": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "seededDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "financialYearStart",
+        "currencySymbol",
+        "gstin",
+        "state",
+        "address",
+        "phone",
+        "email",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Ledger": {
+      "title": "Ledger",
+      "description": "An accounting ledger account grouped under standard Tally account groups.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "Capital Account",
+            "Current Assets",
+            "Current Liabilities",
+            "Sundry Debtors",
+            "Sundry Creditors",
+            "Bank Accounts",
+            "Cash-in-Hand",
+            "Sales Accounts",
+            "Purchase Accounts",
+            "Direct Expenses",
+            "Indirect Expenses",
+            "Indirect Incomes",
+            "Duties & Taxes",
+            "Fixed Assets",
+            "Loans (Liability)"
+          ]
+        },
+        "openingBalance": {
+          "type": "number"
+        },
+        "openingType": {
+          "type": "string",
+          "enum": ["Dr", "Cr"]
+        },
+        "gstin": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "companyId",
+        "name",
+        "group",
+        "openingBalance",
+        "openingType",
+        "gstin",
+        "phone",
+        "address",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockItem": {
+      "title": "StockItem",
+      "description": "An inventory item with HSN, GST rate, unit, and opening stock.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "hsnCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "gstRate": {
+          "type": "number"
+        },
+        "openingQty": {
+          "type": "number"
+        },
+        "openingRate": {
+          "type": "number"
+        },
+        "reorderLevel": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "companyId",
+        "name",
+        "sku",
+        "unit",
+        "hsnCode",
+        "gstRate",
+        "openingQty",
+        "openingRate",
+        "reorderLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "A double-entry accounting and optional inventory voucher.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voucherNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "voucherType": {
+          "type": "string",
+          "enum": ["Contra", "Payment", "Receipt", "Journal", "Sales", "Purchase", "Credit Note", "Debit Note"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "partyLedgerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "partyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "narration": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "isInterState": {
+          "type": "boolean"
+        },
+        "entries": {
+          "type": "array",
+          "description": "Double-entry Dr/Cr ledger lines (2 to 30 items)."
+        },
+        "inventoryLines": {
+          "type": "array",
+          "description": "Inventory line items for Sales/Purchase vouchers (0 to 30 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "companyId",
+        "voucherNumber",
+        "voucherType",
+        "date",
+        "partyLedgerId",
+        "partyName",
+        "narration",
+        "totalAmount",
+        "taxAmount",
+        "isInterState",
+        "entries",
+        "inventoryLines",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and active company preference."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Company master records owned by authenticated users."
+    },
+    "/companies/{companyId}/ledgers/{ledgerId}": {
+      "schema": { "$ref": "#/entities/Ledger" },
+      "description": "Ledger accounts belonging to a company."
+    },
+    "/companies/{companyId}/stockItems/{itemId}": {
+      "schema": { "$ref": "#/entities/StockItem" },
+      "description": "Inventory stock items belonging to a company."
+    },
+    "/companies/{companyId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/Voucher" },
+      "description": "Accounting and inventory vouchers belonging to a company."
+    }
+  }
+}
